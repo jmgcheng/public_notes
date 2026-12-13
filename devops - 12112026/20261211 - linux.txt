@@ -1,0 +1,1988 @@
+TOC
+	- Shell
+	- OS	
+	- Syntax
+	- Help
+		- man
+		- type
+		- which
+		- help
+		- whoami
+		- who
+	- Navigation
+		- pwd
+		- ls
+		- cd
+	- File & Folders/Directories - Create
+		- touch
+		- mkdir
+		- file
+	- Editor - Nano
+	- File & Folders/Directories - Deleting, Copying, & Moving
+		- rm
+		- mv
+		- cp
+	- Files
+		- cat
+		- less
+		- tac
+		- head
+		- tail
+		- sort
+		- wc
+	- Redirection
+		- output
+		- input
+		- error
+	- Pipping
+		- tr
+		- tee
+	- Expansion
+		- pathname
+		- tilde
+		- brace
+		- arithmetic
+		- quoting
+	- Find
+		- find
+	- Grep
+	- Permissions
+		- chmod
+		- su
+		- sudo
+		- chown
+	- Environment
+		- shell environment
+		- global
+		- startup variable
+		- customize prompt (add if needed)
+		- alias (add if needed)
+	- Own Commands (update if needed)
+		- bash script
+		- PATH variable
+	- Cron (update if needed)
+		- 
+	- Misc
+		- ctrl l
+		- ctrl k
+		- alt d
+		- history
+	- Process
+	- Firewall
+		- ufw
+		- status and details
+		- disable / enable / reload
+		- allow and delete rules
+		- logs and troubleshooting
+	- SSH
+		- client / server / host
+		- connect and disconnect
+		- public / private keys
+		- key locations and permissions
+		- generate and authorize a key
+		- reuse / separate / revoke keys
+		- SSH config and ssh-agent
+		- onsite server / AWS / jump host
+		- GitHub and CI/CD
+		- troubleshooting
+	- CURL
+	- Ping/
+	- Editor VIM
+	- Systemd
+	- Cron
+
+
+
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+
+--------------------------------------------
+--- Shell
+--------------------------------------------
+
+> routine n - flow
+	/*
+		Notes:
+			- shell converts our commands so we can interact with OS
+	*/
+	command > Terminal > Shell > OS(Kernel)
+
+
+
+> routine n - different shells
+	/*
+		Notes:
+	*/
+	Bash
+		- default shell program is Bash
+		- sh
+	Powershell
+	ZSH
+	Fish
+
+
+
+--------------------------------------------
+--- OS
+--------------------------------------------
+
+> routine n - check os details
+	/*
+		Notes:
+	*/
+	cat /etc/os-release
+
+
+
+--------------------------------------------
+--- Syntax
+--------------------------------------------
+
+> routine n - arguments and options
+	/*
+		Notes:
+	*/
+	command -options arguments
+	cal 2026
+	cal -m mar
+
+
+> routine n - options different ways
+	/*
+		Notes:
+	*/
+	sort colors.txt -r -u
+	sort colors.txt -ru
+	sort colors.txt --reverse --unique
+
+
+> routine n - optional
+	/*
+		Notes:
+			[] <- optional, meaning command can just run without these
+	*/
+	ncal [-A number][-B number]
+	can do
+	ncal
+
+
+
+--------------------------------------------
+--- Help
+--------------------------------------------
+
+
+> routine n - man
+	/*
+		Notes:
+	*/
+	man cal
+	q
+	man date
+	q
+	man echo
+	q
+
+
+> routine n - man - navigate
+	/*
+		Notes:
+	*/
+	arrow keys
+		or
+	space or f (scroll 1 page down)
+		or
+	b (scroll 1 page up)
+		or
+	q (exit)
+		or
+	h (display help of navigation)
+
+
+> routine n - man - search
+	/*
+		Notes:
+	*/
+	man date
+		then
+	/{keyword}
+	/author
+
+
+> routine n - man - search - prev/next
+	/*
+		Notes:
+			- n - next item result
+			- N - previous item result
+	*/
+	man cp
+	/symbolic
+	n
+	N
+
+
+> routine n - man - search - -k
+	/*
+		Notes:
+			- search the short descriptions and manual page names for the keyword as regular expression
+	*/
+	man -k echo
+		sample result
+			echo (1)             - display a line of text
+			l2ping (1)           - Send L2CAP echo request and receive answer
+			lessecho (1)         - expand metacharacters
+			libpipewire-module-echo-cancel (7) - Echo Cancel
+			pam_echo (8)         - PAM module for printing text messages
+			ping (8)             - send ICMP ECHO_REQUEST to network hosts
+			ping4 (8)            - send ICMP ECHO_REQUEST to network hosts
+			ping6 (8)            - send ICMP ECHO_REQUEST to network hosts
+			pipewire-pulse-module-echo-cancel (7) - Echo Cancel
+			xmessage (1)         - display a message or query in a window (X-based /bin/e...
+		(n) <- means the "section", not the number of results
+
+	# check echo in section 8 of ping 
+	man 8 ping
+
+
+> routine n - type
+	/*
+		Notes:
+			- tells us the type of a particular command
+				- executable
+				- built in
+				- shell function
+				- alias
+	*/
+	type echo
+	type clear
+	type nano
+
+
+> routine n - which
+	/*
+		Notes:
+			- tells us where a command is located
+			- only works for executables
+	*/
+	which clear
+	which cal
+
+
+> routine n - help
+	/*
+		Notes:
+			- some commands do not have man pages
+	*/
+	help cd
+
+
+> routine n - whoami
+	/*
+		Notes:
+			- print effective user name
+	*/
+	whoami
+
+
+> routine n - who
+	/*
+		Notes:
+			- show who is logged on
+	*/
+	who
+
+
+> routine n - who - time of last system boot
+	/*
+		Notes:
+	*/
+	who -b
+
+
+> routine n - who - print dead processes
+	/*
+		Notes:
+	*/
+	who -d
+
+
+
+--------------------------------------------
+--- Navigation
+--------------------------------------------
+
+
+> routine n - /
+	/*
+		Notes:
+			- root
+			- starting point for the file system is the root folder
+	*/
+	/
+	# open gui of root
+	xdg-open /
+
+
+> routine n - /home
+	/*
+		Notes:
+			- contains a home folder for each user on the system
+	*/
+	cd /home
+	ls -lart
+	pwd
+
+
+> routine n - ~
+	/*
+		Notes:
+			- current user home
+	*/
+	cd ~
+	pwd
+
+
+> routine n - pwd
+	/*
+		Notes:
+			- print full path of working directory
+	*/
+	pwd
+
+
+> routine n - ls
+	/*
+		Notes:
+			- list the contents of a directory
+	*/
+	ls
+	ls /home
+	ls -lart
+	ls -lart /home
+	ls -lhart /home
+	ls -la --sort=size /home
+	ls -la --sort=time /home
+
+	# list recursive
+	ls -R
+
+
+> routine n - cd
+	/*
+		Notes:
+			- change directory
+	*/
+	cd /
+	pwd
+	cd ~
+	pwd
+	cd ..
+	pwd
+
+
+
+--------------------------------------------
+--- File & Folders - Create
+--------------------------------------------
+
+
+> routine n - touch
+	/*
+		Notes:
+			- create new file shortcut
+				- man touch explain what really touch is for
+	*/
+	touch chicken.txt
+	touch rose lily jacob
+	touch "my file"
+
+
+> routine n - file
+	/*
+		Notes:
+			- used to determine the file type of a specified file
+	*/
+	file contract.pdf
+
+
+> routine n - mkdir
+	/*
+		Notes:
+			- use to create new directory
+	*/
+	mkdir foldername
+	mkdir folder1 folder2 folder3
+
+
+> routine n - mkdir - -p
+	/*
+		Notes:
+			- no error if existing, make parent directories as needed
+			- man mkdir
+				/parents
+	*/
+	mkdir -p Horses/Mares
+
+
+
+--------------------------------------------
+--- Editor - Nano
+--------------------------------------------
+
+
+> routine n - edit file
+	/*
+		Notes:
+	*/
+	nano file
+
+
+> routine n - exit
+	/*
+		Notes:
+	*/
+	ctrl x
+
+
+> routine n - save
+	/*
+		Notes:
+	*/
+	ctrl o
+		or
+	ctrl s
+
+
+> routine n - cut
+	/*
+		Notes:
+	*/
+	ctrl k
+
+
+> routine n - paste
+	/*
+		Notes:
+	*/
+	ctrl u
+
+
+> routine n - search
+	/*
+		Notes:
+	*/
+	ctrl w
+
+
+
+--------------------------------------------
+--- Editor - File & Folders/Directories - Deleting, Copying, & Moving
+--------------------------------------------
+
+
+> routine n - rm
+	/*
+		Notes:
+			- remove file or directories
+	*/
+	# gone forever, will not go to trashbin
+	rm file
+
+
+> routine n - rm - -r
+	/*
+		Notes:
+			- remove directory that has something 
+	*/
+	rm -r foldername
+
+
+> routine n - mv
+	/*
+		Notes:
+			- move file
+	*/
+	mv <source> <destination>
+	touch dobby
+	mv dobby ~/Destkop/Cats/
+	mv file1 file2 file3 Desktop/files/
+	mv folder1/ folders/
+	mv chickes/ dogs/ farm/
+
+	# renaming
+	mv file1 file2
+	mv chicken.txt rooster.txt
+
+
+
+> routine n - cp
+	/*
+		Notes:
+			- copying files
+	*/
+	cp <source> <destination>
+	cp file1.txt file2.txt
+	cp -r directory1/ directory2/
+
+
+
+--------------------------------------------
+--- Files
+--------------------------------------------
+
+
+> routine n - cat
+	/*
+		Notes:
+			- print content of a file
+	*/
+	cat filename
+
+	# concatenate contents and outpud them
+	cat style1.css style2.css
+
+
+> routine n - less
+	/*
+		Notes:
+			- display contents of a file one page at a time
+	*/
+	less filename
+
+	# browing, navigating, searcing
+		# same commands to man
+
+
+> routine n - tac
+	/*
+		Notes:
+			- print each line in reverse
+				- like a reverse of cat
+	*/
+	tac filename
+
+
+> routine n - head
+	/*
+		Notes:
+			- prints first 10 lines of a file
+	*/
+	head filename
+
+	# number of lines
+	head -n5 filename
+		or
+	head -5 filename
+
+
+> routine n - tail
+	/*
+		Notes:
+			- print last 10 lines of a file
+	*/
+	tail filename
+
+	# follow/monitor new lines of a file
+	tail -f filename
+
+
+> routine n - wc
+	/*
+		Notes:
+			- word count
+	*/
+	wc filename
+
+	# number of lines
+	wc -l filename
+
+	# number of words
+	wc -w filename
+
+
+> routine n - sort
+	/*
+		Notes:
+			- outputs the sorted contents of a file
+	*/
+	sort filename
+
+	# reverse 
+	sort -r filename
+
+	# sort numerically
+	man sort
+	sort -n prices.txt
+
+	# ignore duplicate values
+	sort -u filename
+
+	# sort by field
+		pencil 0.50
+		flowers 9.99
+		pie 4.99
+		soda 0.99	
+	sort data.txt -nk 2	
+		or
+	sort data.txt -n -k 2
+
+
+
+
+--------------------------------------------
+--- Redirection
+
+							 ---> standard output
+standard input ---> COMMAND 
+							 ---> standard error
+
+--------------------------------------------
+
+
+> routine n - >
+	/*
+		Notes:
+			- redirect output
+			- or
+				1>
+	*/
+	# replace whats inside today.txt
+	date > today.txt
+
+	# 
+	echo meow > cat.txt
+
+	# append last line
+	date >> today.txt
+
+
+> routine n - <
+	/*
+		Notes:
+			- redirect input
+	*/
+	command < filename
+	cat < chickens.txt
+
+
+> routine n - < >
+	/*
+		Notes:
+			- combination
+	*/
+	cat < original.txt > output.txt
+
+	#
+	cat < cat.txt >> sounds.txt
+
+	#
+	sort < names.txt > sorted.txt
+
+
+> routine n - 2>
+	/*
+		Notes:
+			- redirecting standard error
+			- will trigger only if there is an error
+	*/
+	cat nonExistingFile 2> errorlog.txt
+
+	#
+	ls asdfasdfa 2>> errorlog.txt
+
+
+> routine n - all
+	/*
+		Notes:
+	*/
+	cat bees.txt ants.txt > insects.txt 2> error.txt
+
+
+
+--------------------------------------------
+--- Pipping
+--------------------------------------------
+
+
+> routine n - |
+	/*
+		Notes:
+			- use pipe to separate two commands
+			- the output of the first command will be passed to the standard input of the second command
+	*/
+	commmand1 | command2
+
+	# rev is reverse horizontally
+	date | rev
+
+	#
+	ls -l /usr/bin | less
+
+
+
+--------------------------------------------
+--- Expansion
+
+update this part someday if needed
+The Command Line Bootcamp Beginner To Power User
+--------------------------------------------
+
+
+> routine n - *
+	/*
+		Notes:
+	*/
+	ls *.html
+
+	#
+	ls *test*
+
+
+> routine n - ?
+	/*
+		Notes:
+	*/
+
+
+
+--------------------------------------------
+--- Find
+--------------------------------------------
+
+
+> routine n - -type
+	/*
+		Notes:
+	*/
+	# find type directories in current directory even nested
+	find -type d
+
+	# find type files in current directory even nested
+	find -type f
+
+
+> routine n - -name
+	/*
+		Notes:
+			- use -iname for case insensitive
+	*/
+	# find all files on our Desktop that end in the .txt extension
+	find ~/Desktop -name "*.txt"
+
+	#
+	find ~ -iname "*chick*"
+	find ~ -name "*[0-9]*"
+
+
+> routine n - -size
+	/*
+		Notes:
+	*/
+	find ~ -size +1G
+	find ~ -size +100M
+	find ~ -size +50M
+	find ~ -size +10M
+
+	# less than 1MB
+	find ~ -size -1M
+
+> routine n - -user
+	/*
+		Notes:
+	*/
+	find -user username
+
+
+> routine n - -empty
+	/*
+		Notes:
+			- find any empty directories of files
+	*/
+	find -empty
+	find -empty -type d
+	find -empty -type f
+
+
+> routine n - timestamp
+	/*
+		Notes:
+	*/
+	# default is modified
+	ls -l
+
+	# last change time (different from last modified)
+	ls -lc
+
+	# last access time
+	ls -lu
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+	# create file with a different time
+	touch last_week.txt -d "1 week ago"
+	touch last_month.txt -d "1 month ago"
+	touch three_days_ago.txt -d "3 days ago"
+	touch 10_mins_ago.txt -d "10 minutes ago"
+	touch 30_mins_ago.txt -d "30 minutes ago"
+
+	#
+	man find
+	find -mmin +30
+	find -mmin -30
+	find -amin -1
+	find -mtime -5
+
+
+> routine n - logical operators
+	/*
+		Notes:
+	*/
+	find -name "*chick*" -or -name "*kitty*"
+	find -type -f -not -name "*.html"
+	find -cmin -60 -not -name "*.log"
+	find -cmin -60 ! -name "*.log"
+
+
+> routine n - -exec command {};
+	/*
+		Notes:
+	*/
+	# ls each find
+	find ~ -type f -empty -exec ls -l '{}' ';'
+
+
+> routine n - xargs
+	/*
+		Notes:
+	*/
+	man xargs
+	find -name "*.txt" -exec ls '{}' ';'
+	find -name "*.txt" | xargs ls
+
+	#
+	echo hello world | xargs mkdir
+
+
+
+--------------------------------------------
+--- Grep
+	find within
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+	# print each line from file that contains pattern
+	grep "chicken" animals.txt
+
+	#
+	grep "Chapter" GreatGatsby.txt
+	grep "Gatsby" GreatGatsby.txt
+
+	# case insentive
+	grep "Gatsby" GreatGatsby.txt -i
+
+	# find exact word
+	grep "ate" GreatGatsby.txt -w
+
+
+> routine n - -r
+	/*
+		Notes:
+			- find in each file
+	*/
+	# search current working directory and any nested directories for lines that contain "chicken"
+	grep -r "chicken"
+	
+	#
+	grep -ri "port"	
+	grep -ri "eggplant" ~/Desktop/MealDiary/
+	grep -ri "parm[ae]san" MealDiary/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+	# check exact line number it occured. Exact word
+	grep "port" config.txt -wn
+
+
+> routine n - regexp
+	/*
+		Notes:
+	*/
+	grep 'p....' config.txt
+
+
+
+> routine n - piping
+	/*
+		Notes:
+	*/
+	ps -aux | grep "docker"
+
+	#
+	find ~ -name "*.txt" ! -empty -type f -exec grep "purple" '{}' ';'
+
+
+
+--------------------------------------------
+--- Permissions
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+	ls -lart
+	d rwx rwx rwx
+		d - file type (directory or file or symbolic link or ...)
+		1st rwx - owner 
+		2nd rwx - group
+		3rd rwx - everyone else
+
+
+> routine n - chmod
+	/*
+		Notes:
+			- change permission of a file or directory
+			-
+				u - user
+				g - group
+				o - others
+				a - all of the above
+			-
+				(-) removes permission
+				(+) grants permission
+				(=) set a permissioin and remove others
+			-
+				r - read permission
+				w - write permission
+				x - execute permission 
+	*/
+	chmod g+w file.txt
+	chmod u+wx file.txt
+
+
+> routine n - chmod - octals
+	/*
+		Notes:
+		octal 	binary 	mode
+		0 		000 	---
+		1 		001 	--x
+		2 		010 	-w-
+		3 		011 	-wx
+		4 		100 	r--
+		5 		101 	r-x
+		6 		110 	rw-
+		7 		111 	rwx
+	*/
+	chmod 755 file.txt
+
+
+> routine n - su
+	/*
+		Notes:
+			- substitute user
+			- start a shell as another user
+	*/
+	whoami
+	su - differentuser (- will change your directory to the new user)
+		or
+	su --login differentuser
+	su - kitty
+	su --login kitty
+	su - root
+	exit
+
+
+> routine n - sudo
+	/*
+		Notes:
+			- run command as super user
+	*/
+	sudo -l
+
+
+> routine n - chown
+	/*
+		Notes:
+			- change owner and/or the group owner
+	*/
+	chown USER[:GROUP] FILE(s)
+	chown anotheruser file.txt
+	chown :newgroup file.txt
+	chown anotheruser:differentgroup file.txt
+
+
+> routine n - groups
+	/*
+		Notes:
+	*/
+	# view the groups that a given user belongs to
+	groups username
+
+	# create
+	sudo addgroup groupname
+	sudo addgroup movieclub
+
+	# add user in group
+	sudo adduser user group
+	sudo adduser kitty movieclub
+
+
+> routine n - shared
+	/*
+		Notes:
+			- user needs to logout and login again to take effect
+	*/
+	sudo mkdir /shared
+	cd /shared
+	touch movieList.txt
+	sudo chown :movieclub /shared
+	sudo chmod 770 /shared
+
+
+
+--------------------------------------------
+--- Environment
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+			- The Environment
+				- the shell maintains a set of information during a shell session knows as the environment
+				- its just a series of key-value pairs
+	*/
+
+
+> routine n - view environment
+	/*
+		Notes:
+	*/
+	printenv
+	printenv | less
+
+
+> routine n - show/get value of a variable
+	/*
+		Notes:
+	*/
+	echo $USER
+	echo $HOME
+	echo $PWD
+
+
+> routine n - define/set own variable - Local and Environment
+	/*
+		Notes:
+	*/
+	# local shell session variable
+	VARIABLE_NAME="value"
+	animal=ox 		<- only exist in local shell session for now (local variable)
+	echo $animal
+	printenv | grep animal
+
+	# environment variable
+	# make variable global (environment variable) (but only exist on same window)
+	export animal=ox
+	echo $animal
+	printenv | grep animal
+	export color="purple"
+	export num=821
+
+	# create new session
+	bash
+
+
+> routine n - define/set own variable - Startup Files
+	/*
+		Notes:
+			- set variable and will be use in every session
+			- for non-login sessions
+				- etc/bash.bashrc
+					- global config for all users
+				- ~/.bashrc
+					- specific settings for each user
+					- this is where we can define our own settings and configuration
+	*/
+	# apply your new updates in ~/.bashrc in your current terminal
+	source .bashrc
+
+
+
+--------------------------------------------
+--- Own Commands
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+
+--------------------------------------------
+--- Cron
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- nnn
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- Misc
+--------------------------------------------
+
+
+> routine n - ctrl l
+	/*
+		Notes:
+			- scroll down terminal and show only latest prompt
+	*/
+	ctrl l
+
+
+> routine n - ctrl k
+	/*
+		Notes:
+			- killing a line
+			- remove/deletes text starting from your cursor
+	*/
+	ctrl k
+
+	#opposite
+	ctrl u
+
+
+> routine n - alt d
+	/*
+		Notes:
+			- killing a word
+	*/
+	# go to the first letter of the word
+	alt d
+
+
+> routine n - history
+	/*
+		Notes:
+			- history command
+	*/
+	history
+	history | less
+
+	# run a command from history
+	!number
+
+
+
+--------------------------------------------
+--- Firewall - UFW
+--------------------------------------------
+
+
+> routine n - basic terms
+	/*
+		Notes:
+			- UFW - Uncomplicated Firewall
+				- Ubuntu's default firewall configuration tool
+				- manages Linux firewall rules; initially disabled
+			- incoming - connections coming into this computer
+			- outgoing - connections this computer makes to others
+			- rule - allow or block matching network traffic
+			- default policy - what happens when no exception applies
+			- port - number used by a network service
+				- examples: SSH 22, HTTP 80, HTTPS 443
+			- these are separate examples, not steps to run all at once
+	*/
+
+
+> routine n - check if ufw is installed
+	/*
+		Notes:
+			- prints its version if available
+	*/
+	ufw --version
+	man ufw
+
+
+> routine n - status and details
+	/*
+		Notes:
+			- active - UFW is enabled
+			- inactive - UFW is disabled
+			- verbose - includes default policies and logging status
+			- numbered - displays rule numbers
+			- shows UFW-managed rules, not every possible firewall layer
+	*/
+	sudo ufw status
+	sudo ufw status verbose
+	sudo ufw status numbered
+
+	# sample output from verbose
+		Default: deny (incoming), allow (outgoing), disabled (routed)
+
+		To                         Action      From
+		--                         ------      ----
+		22/tcp                     ALLOW IN    192.168.1.50
+		80/tcp                     ALLOW IN    Anywhere
+
+	# meaning
+		- allow incoming SSH from 192.168.1.50
+		- allow incoming HTTP from any source
+		- other new incoming connections generally follow default deny
+		- outgoing connections and their replies are normally allowed
+		- routed means traffic passing through this computer
+
+
+> routine n - stop / disable
+	/*
+		Notes:
+			- turns off UFW and disables it on boot
+			- keeps your saved rules
+	*/
+	sudo ufw disable
+
+
+> routine n - start / enable
+	/*
+		Notes:
+			- enables UFW and enables it on boot
+			- if connected through SSH, allow your actual SSH port first
+				- otherwise you could lose remote access
+	*/
+	sudo ufw enable
+
+
+> routine n - reload
+	/*
+		Notes:
+			- reloads the rules of an enabled UFW firewall
+			- no ufw restart command; use reload to reapply rules
+			- use enable if UFW is currently disabled
+			- ordinary ufw rule changes apply immediately when active
+	*/
+	sudo ufw reload
+
+
+> routine n - view saved rules
+	/*
+		Notes:
+			- useful even when UFW is inactive
+			- saved rules do not necessarily mean active protection
+	*/
+	sudo ufw show added
+
+
+> routine n - allow a port
+	/*
+		Notes:
+			- allows incoming connections to this port
+			- tcp specifies the protocol
+			- allowing a port does not start the application
+	*/
+	# allow incoming HTTP connections from any source
+	sudo ufw allow 80/tcp
+
+
+> routine n - allow a port from one IP
+	/*
+		Notes:
+			- allow one computer to access an app on port 8080
+			- replace the example IP with the connecting computer's IP
+			- a broader existing allow rule can still allow other computers
+	*/
+	sudo ufw allow from 192.168.1.50 to any port 8080 proto tcp
+
+
+> routine n - delete a rule
+	/*
+		Notes:
+			- inspect the list before choosing a number
+			- numbers change after deletion
+			- deleting an allow rule removes that exception
+				- remaining rules and default policy decide what happens next
+			- deleting by number removes only that entry
+				- check for separate IPv4 and IPv6 entries
+	*/
+	sudo ufw status numbered
+
+	# example: delete the rule currently numbered 3
+	sudo ufw delete 3
+
+	# alternatively, delete using the original rule
+	sudo ufw delete allow 80/tcp
+
+
+> routine n - enable firewall logging
+	/*
+		Notes:
+			- changes the logging setting
+			- low limits logging volume
+	*/
+	sudo ufw logging low
+
+
+> routine n - watch firewall logs
+	/*
+		Notes:
+			- run on the computer whose UFW you are checking
+			- retry the failing connection while watching
+			- journalctl -k -f follows kernel messages
+			- ctrl c stops watching
+	*/
+	sudo journalctl -k -f | grep --line-buffered 'UFW'
+
+	# alternative, if this log file exists
+	sudo tail -f /var/log/ufw.log
+
+	# sample log fragment
+		[UFW BLOCK] ... SRC=192.168.1.50 DST=192.168.1.20 ... PROTO=TCP ... DPT=8080
+
+	# meaning
+		- SRC - source IP address
+		- DST - destination IP address
+		- DPT - destination port
+		- match the time, addresses, and port to your failed connection
+			- a matching block is strong evidence UFW blocked that traffic
+			- an unrelated block does not explain your failure
+
+
+> routine n - check listening TCP ports
+	/*
+		Notes:
+			- run on the computer hosting the application
+			- checks application sockets, not firewall permissions
+			- if the expected port is missing, check the application first
+			- l - listening
+			- t - TCP
+			- n - numeric addresses and ports
+			- p - show processes
+	*/
+	sudo ss -ltnp
+
+
+> routine n - troubleshooting reminder
+	/*
+		Notes:
+			- a failed connection alone does not prove a firewall problem
+			- retry from the affected client
+			- check the server's listening port and firewall rules
+			- look for matching block logs
+			- no log entry does not prove the traffic was allowed
+				- logging can be limited
+				- traffic may be blocked elsewhere before reaching this computer
+	*/
+
+
+
+--------------------------------------------
+--- SSH
+--------------------------------------------
+
+
+> routine n - what SSH is
+	/*
+		Notes:
+			- SSH - Secure Shell
+			- an encrypted connection to run commands on another computer
+			- commonly uses TCP port 22
+			- examples below use placeholder IPs, usernames, and filenames
+			- separate examples, not one script to run from top to bottom
+	*/
+	laptop -- SSH --> onsite server
+
+
+> routine n - client / server / host
+	/*
+		Notes:
+			- host - a computer on a network
+			- client - starts the connection using the ssh command
+			- server - accepts the connection using sshd
+			- roles depend on the connection, not the type of computer
+	*/
+	laptop --> onsite server
+		client     server
+
+	onsite server --> AWS server
+		client           server
+
+	# the onsite machine can be a server and a client at the same time
+	# receiving an SSH login does not require your own user key pair
+
+
+> routine n - check / install
+	/*
+		Notes:
+			- the client may already be installed; check first
+			- client and server are separate packages
+			- install the server only on a computer that should accept SSH
+	*/
+	# on the connecting computer
+	ssh -V
+
+	# Ubuntu: install only if needed
+	sudo apt update
+	sudo apt install openssh-client
+
+	# on the destination computer, if it needs an SSH server
+	sudo apt install openssh-server
+	sudo systemctl status ssh.service
+
+	# some Ubuntu installations use socket activation
+	sudo systemctl status ssh.socket
+
+	# reference: https://ubuntu.com/server/docs/how-to/security/openssh-server/
+
+
+> routine n - connect / password login
+	/*
+		Notes:
+			- username belongs to the destination computer
+			- password login works only if the server permits it
+			- password characters are not displayed while typing
+	*/
+	ssh username@server_ip
+
+	# example: connect from laptop to onsite server as deploy
+	ssh deploy@192.168.1.20
+
+	# custom SSH port, only if the server uses it
+	ssh -p 2222 deploy@192.168.1.20
+
+
+> routine n - first connection / host identity
+	/*
+		Notes:
+			- SSH may ask whether you trust the server's fingerprint
+			- fingerprint - short identifier for a key
+			- verify with the administrator or a trusted server console first
+			- after acceptance, the client remembers it in ~/.ssh/known_hosts
+			- this identifies the server; it does not grant you login access
+			- a changed host key needs investigation before accepting it
+	*/
+	# administrator can check this on the server for its Ed25519 host key
+	ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+
+	# reference: https://man.openbsd.org/ssh.1
+
+
+> routine n - where am I / disconnect
+	/*
+		Notes:
+			- after login, commands run on the remote computer
+			- ~ now means the remote user's home
+			- exit returns to the previous shell
+	*/
+	# run inside the SSH session
+	hostname
+	whoami
+	pwd
+	exit
+
+
+> routine n - public key / private key
+	/*
+		Notes:
+			- a user key pair is another way to prove your identity
+			- private key - secret, used by the connecting client
+			- public key - registered at the destination to allow that identity
+			- the client proves it has the private key without sending it
+			- generating a key alone does not grant access anywhere
+	*/
+	# example: laptop connecting to the onsite account named deploy
+	laptop:
+		~/.ssh/id_work                 <- private key
+		~/.ssh/id_work.pub             <- matching public key
+
+	onsite server:
+		/home/deploy/.ssh/authorized_keys
+			<- contains a copy of the public key, one key per line
+
+	# same public key in both places is expected
+	# the destination does not need a copy of the client's private key
+
+
+> routine n - which SSH file does what
+	/*
+		Notes:
+			- these are common OpenSSH paths; teams can customize them
+			- each OS user has their own home and .ssh directory
+	*/
+	~/.ssh/id_work
+		- your private key; custom name in these examples
+	~/.ssh/id_work.pub
+		- its public key
+	~/.ssh/authorized_keys
+		- public keys allowed to log in as this user
+	~/.ssh/known_hosts
+		- server identities this user has accepted
+	~/.ssh/config
+		- this user's outgoing connection settings and key selection
+	/etc/ssh/sshd_config
+		- server settings for incoming SSH connections
+	/etc/ssh/sshd_config.d/
+		- additional server configuration snippets on Ubuntu
+	/etc/ssh/ssh_host_*_key
+		- server's private host keys; identify the machine, not your user
+		- corresponding .pub files are public
+
+	# adding a user key to authorized_keys normally needs no SSH restart
+	# reference: https://man.openbsd.org/sshd
+
+
+> routine n - check existing keys first
+	/*
+		Notes:
+			- inspect filenames before creating anything
+			- id_ed25519 and id_rsa are common default private-key names
+			- a missing .ssh folder only means no keys at that location
+			- never overwrite a key you still need
+	*/
+	ls -la ~/.ssh
+
+	# fingerprint of an existing public key
+	ssh-keygen -lf ~/.ssh/id_work.pub
+
+	# display the PUBLIC key when you need to register it
+	cat ~/.ssh/id_work.pub
+
+	# do not paste private-key contents into chat, tickets, or source code
+	# reference: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys
+
+
+> routine n - generate a user key pair
+	/*
+		Notes:
+			- run as the user who will make the connection, without sudo
+			- t - key type; f - output filename; C - descriptive comment
+			- the comment is a label, not a username or permission
+			- use a passphrase for a personal key
+			- passphrase protects the key file; it is not the server password
+			- if the file already exists, stop and choose another name
+	*/
+	# on your laptop
+	mkdir -p ~/.ssh
+	chmod 700 ~/.ssh
+	ssh-keygen -t ed25519 -f ~/.ssh/id_work -C "work-laptop"
+
+	# creates
+		~/.ssh/id_work
+		~/.ssh/id_work.pub
+
+	# reference: https://man.openbsd.org/ssh-keygen
+
+
+> routine n - authorize the public key on a server
+	/*
+		Notes:
+			- run from the laptop
+			- needs existing access, such as a permitted password login
+			- appends the public key to the destination user's authorized_keys
+			- does not replace other users' existing keys
+			- without existing access, ask the admin to add your public key
+	*/
+	ssh-copy-id -i ~/.ssh/id_work.pub deploy@192.168.1.20
+
+	# reference: https://man7.org/linux/man-pages/man1/ssh-copy-id.1.html
+
+
+> routine n - connect with a specific key
+	/*
+		Notes:
+			- i selects the PRIVATE key
+			- IdentitiesOnly avoids offering unrelated agent identities
+			- server must authorize the matching public key for this username
+			- keep the existing session open while testing a new login
+	*/
+	ssh -o IdentitiesOnly=yes -i ~/.ssh/id_work deploy@192.168.1.20
+
+	# successful login does not automatically grant sudo or app permissions
+
+
+> routine n - key file permissions
+	/*
+		Notes:
+			- apply to the named files only, if they exist
+			- files should belong to the account using them
+			- server home and .ssh files should not be writable by other users
+			- do not use chmod 777 to fix SSH
+	*/
+	# on the laptop, as the key owner
+	chmod 700 ~/.ssh
+	chmod 600 ~/.ssh/id_work
+	chmod 644 ~/.ssh/id_work.pub
+
+	# on the server, logged in as the target account, e.g. deploy
+	chmod 700 ~/.ssh
+	chmod 600 ~/.ssh/authorized_keys
+
+	# inspect ownership and permissions
+	ls -ld ~ ~/.ssh
+	ls -l ~/.ssh/authorized_keys
+
+
+> routine n - reuse a key or create a separate one
+	/*
+		Notes:
+			- practical starting point; follow the team's access policy
+			- do not create one shared private key for everybody
+			- give each person/device its own identity
+			- reuse your existing laptop key for repeated logins
+			- its public key can authorize access to several approved servers
+				- no need for a new key for every app on the same server
+			- separate keys make sense for different devices or automation jobs
+				- also for production/test boundaries when the team requires it
+			- keep personal login keys separate from CI/CD credentials
+			- several keys are normal when each has a clear purpose
+	*/
+	# example inventory; record labels and fingerprints, not secret contents
+	work-laptop          -> deploy on onsite server
+	onsite-to-aws        -> ubuntu on AWS server
+	onsite-github-app    -> read one GitHub repository
+	ci-to-onsite         -> deploy on onsite server
+
+
+> routine n - storage / revoke / replace
+	/*
+		Notes:
+			- personal private keys normally stay in your laptop's ~/.ssh
+			- automation uses its own protected key or approved secret store
+			- keep keys outside Git repositories, Docker images, and shared folders
+			- never reuse an SSH private key as an application secret
+			- removing a local file does not revoke copies of that key
+			- to revoke server access, remove its public-key entry from
+				the correct destination user's authorized_keys
+			- for GitHub, remove the registered account key or deploy key
+			- for planned replacement: add new public key, test, remove old entry
+			- if exposed, revoke promptly and replace; renaming is not enough
+	*/
+
+
+> routine n - SSH config / friendly connection names
+	/*
+		Notes:
+			- edit ~/.ssh/config on the computer making the connection
+			- add entries without overwriting existing configuration
+			- Host is your local shortcut; HostName is the real address
+			- IdentityFile points to the private key on this computer
+			- this selects a key; it does not grant destination access
+	*/
+	nano ~/.ssh/config
+
+	# sample file contents; replace IPs and use keys you actually have
+		Host onsite
+			HostName 192.168.1.20
+			User deploy
+			IdentityFile ~/.ssh/id_work
+			IdentitiesOnly yes
+
+		Host aws
+			HostName 203.0.113.20
+			User ubuntu
+			IdentityFile ~/.ssh/aws-demo.pem
+			IdentitiesOnly yes
+
+	chmod 600 ~/.ssh/config
+
+	# then connect using the shortcut
+	ssh onsite
+	ssh aws
+
+	# reference: https://man.openbsd.org/ssh_config
+
+
+> routine n - ssh-agent / remember an unlocked key
+	/*
+		Notes:
+			- agent can hold an unlocked key for signing authentication requests
+			- avoids repeatedly entering its passphrase
+			- does not copy public keys to servers or grant access
+			- your desktop may already provide an agent
+	*/
+	# list fingerprints of keys loaded in the agent
+	ssh-add -l
+
+	# add your key to the available agent
+	ssh-add ~/.ssh/id_work
+
+	# only if no agent is available, start one for this shell, then add again
+	eval "$(ssh-agent -s)"
+	ssh-add ~/.ssh/id_work
+
+	# reference: https://man.openbsd.org/ssh-agent.1
+
+
+> routine n - laptop to onsite, then onsite to AWS
+	/*
+		Notes:
+			- logging in to onsite does not automatically grant AWS access
+			- if a job on onsite must connect independently, it needs its own identity
+			- create a separate key there, e.g. ~/.ssh/id_onsite_to_aws
+			- register its PUBLIC key for the intended AWS OS user
+			- do not copy your laptop's private key there for this purpose
+	*/
+	laptop -- key A --> onsite -- key B --> AWS
+
+	key A:
+		private -> laptop
+		public  -> onsite: /home/deploy/.ssh/authorized_keys
+
+	key B:
+		private -> onsite: /home/deploy/.ssh/id_onsite_to_aws
+		public  -> AWS: /home/ubuntu/.ssh/authorized_keys
+
+	# run on onsite as deploy, after key B is authorized
+	ssh -i ~/.ssh/id_onsite_to_aws ubuntu@203.0.113.20
+
+
+> routine n - jump host / passing through onsite
+	/*
+		Notes:
+			- different case: you personally need to reach AWS through onsite
+			- using the onsite and aws aliases above, run this on your laptop
+			- laptop authenticates to both; private keys remain on the laptop
+			- onsite must reach AWS and permit the required TCP forwarding
+			- does not require SSH agent forwarding (-A)
+	*/
+	ssh -J onsite aws
+
+
+> routine n - AWS EC2 key pair
+	/*
+		Notes:
+			- with key-pair login, EC2 installs the launch public key for the OS user
+			- you retain the matching private key, often downloaded as a .pem file
+			- .pem describes a file format, not a special permission
+			- Ubuntu images commonly use ubuntu; Amazon Linux uses ec2-user
+			- use the username for your actual image/account
+			- creating a new key pair in AWS does not replace keys on an existing VM
+			- security groups must allow SSH from the intended source
+				- network reachability and any host firewall matter too
+	*/
+	# on laptop, assuming the private key is already stored here
+	chmod 400 ~/.ssh/aws-demo.pem
+	ssh -i ~/.ssh/aws-demo.pem ubuntu@203.0.113.20
+
+	# reference: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+
+
+> routine n - GitHub access is a separate connection
+	/*
+		Notes:
+			- server login and repository access are different permissions
+			- GitHub SSH uses the username git, not your GitHub username
+			- account key: public key goes in your account's SSH and GPG keys
+				- repository access follows that account's permissions
+			- deploy key: public key goes in a repository's Settings > Deploy keys
+				- scoped to one repository; read-only unless write is enabled
+				- GitHub requires separate deploy keys for different repositories
+			- private key stays with the user/machine running Git
+	*/
+	onsite server -- SSH --> GitHub
+		private key          registered public key
+
+	# inspect the remote URL inside your repository
+	git remote -v
+
+	# SSH URL
+		git@github.com:OWNER/REPO.git
+	# HTTPS URL: uses token/credential authentication, not SSH keys
+		https://github.com/OWNER/REPO.git
+
+	# references:
+	# https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
+	# https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys
+
+
+> routine n - select a GitHub deploy key
+	/*
+		Notes:
+			- example: onsite needs to read one application's repository
+			- create a dedicated key there named ~/.ssh/id_github_app
+			- register its .pub contents as that repository's deploy key
+			- add this entry to the Git-running user's ~/.ssh/config on onsite
+			- this may resemble your previous fix; the old cause is unknown
+	*/
+	# sample config entry
+		Host github-app
+			HostName github.com
+			User git
+			IdentityFile ~/.ssh/id_github_app
+			IdentitiesOnly yes
+
+	# test SSH authentication; verify GitHub's host fingerprint first
+	ssh -T git@github-app
+
+	# GitHub reports authentication success but provides no interactive shell
+	# this successful SSH test normally exits with status 1
+
+	# test read access to the actual repo without changing it
+	git ls-remote git@github-app:OWNER/REPO.git
+
+	# an existing repo must use the alias too to select this config entry
+	# run inside the intended repository, replacing OWNER/REPO
+	git remote set-url origin git@github-app:OWNER/REPO.git
+
+	# a read-only deploy key can clone/pull, but cannot push
+	# reference: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection
+
+
+> routine n - CI/CD / which machine needs the key
+	/*
+		Notes:
+			- runner - computer/container executing the pipeline commands
+			- trace where each ssh or git command actually runs
+			- runner -> onsite: runner needs a deployment identity
+				- public key goes in onsite deploy user's authorized_keys
+				- private key can be supplied through an approved CI secret
+			- onsite -> GitHub: onsite needs its own repository access
+				- runner's secrets are not automatically available on onsite
+			- a secret name does nothing until the workflow uses its value
+				- workflow must provide the key file/agent and verified known_hosts
+			- encrypted keys also need a way to unlock them without a prompt
+			- GitHub Actions checkout commonly uses GITHUB_TOKEN over HTTPS
+				- not every checkout needs an SSH key
+			- team may use GitHub Apps or other credentials instead of deploy keys
+	*/
+	runner -- deployment key --> onsite
+	onsite -- repo key -------> GitHub
+
+	# record for each connection:
+		source machine + OS user -> destination + account -> key -> permission
+
+	# reference: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+
+
+> routine n - different secrets have different jobs
+	/*
+		Notes:
+			- SSH user key - authenticate a login or Git-over-SSH connection
+			- SSH host key - identify the SSH server
+			- Django SECRET_KEY - application signing, not SSH access
+			- GitHub token - GitHub API / HTTPS Git permissions
+			- AWS access key - AWS API credentials, not an EC2 SSH key
+			- Docker registry token - image push/pull access
+			- TLS private key/certificate - HTTPS identity, e.g. nginx
+			- .env / CI secrets - storage or delivery locations, not key types
+			- identify purpose before deciding where a secret belongs
+	*/
+
+
+> routine n - troubleshoot the exact connection
+	/*
+		Notes:
+			- first check machine, OS user, destination, port, and selected key
+			- run checks as the same user/environment that actually fails
+			- sudo, cron, CI runners, and containers may use different homes/keys
+			- do not use sudo git as a general permission fix
+	*/
+	hostname
+	whoami
+	echo "$HOME"
+
+	# client: show connection/authentication details
+	ssh -v -o IdentitiesOnly=yes -i ~/.ssh/id_work deploy@192.168.1.20
+
+	# client: inspect effective config without connecting
+	ssh -G onsite | grep -E '^(hostname|user|port|identityfile|identitiesonly) '
+
+	# Ubuntu server: watch login failures while retrying
+	sudo journalctl -fu ssh.service
+
+	# GitHub: test with the alias/key used by the failing job
+	ssh -vT git@github-app
+	git ls-remote git@github-app:OWNER/REPO.git
+
+	# reference: https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey
+
+
+> routine n - common errors
+	/*
+		Notes:
+			- connection timed out
+				- check address, routing, firewall, AWS security group
+				- does not by itself prove a firewall block
+			- connection refused
+				- often no SSH listener on that port, or an active rejection
+			- Permission denied (publickey)
+				- SSH server reached, but user/key was not accepted
+				- check username, selected key, authorization, file ownership/modes
+			- unprotected private key / permissions too open
+				- restrict private-key permissions; do not make them broader
+			- remote host identification has changed
+				- verify why the host key changed; do not blindly bypass the check
+			- GitHub SSH succeeds but repository access fails
+				- check repository URL and account/deploy-key scope
+			- pull works but push fails
+				- check write permission and repository/branch restrictions
+			- login works but a remote command gets permission denied
+				- SSH worked; inspect that OS user's file/command permissions
+	*/
+
+
+> routine n - changing SSH server settings
+	/*
+		Notes:
+			- user keys normally go in authorized_keys, not sshd_config
+			- server settings: /etc/ssh/sshd_config and sshd_config.d/*.conf
+			- validate before applying edits; fix any reported errors first
+			- keep current access open and test a second login
+			- do not disable password login until working key access is confirmed
+	*/
+	# on Ubuntu server, after intentional server configuration edits
+	sudo sshd -t
+
+	# only if validation succeeds; re-read service configuration
+	sudo systemctl reload ssh.service
+
+	# changing listening ports with ssh.socket needs socket-specific steps
+	# reference: https://ubuntu.com/server/docs/how-to/security/openssh-server/
+
+
+
+--------------------------------------------
+--- nnn
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+

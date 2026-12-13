@@ -1,0 +1,678 @@
+DevOps quick reference cheat sheet
+
+1. AWS (Amazon Web Services)
+Cloud platform – provides servers, storage, databases, networking, and other infrastructure services.
+
+Service - Simple purpose
+	EC2
+		- Virtual servers in the cloud. Used to host applications and services.
+	ECR
+		- Stores Docker images so servers can download and deploy them.
+	RDS
+		- Managed relational databases, such as PostgreSQL and MySQL.
+	S3
+		- Cloud object storage for files, backups, images, and documents.
+	CloudFront
+		- CDN that delivers content faster through geographically distributed servers.
+	VPC
+		- Private network environment inside AWS.
+	Subnet
+		- Divides a VPC network into smaller network sections.
+	Security Group
+		- Virtual firewall controlling incoming and outgoing traffic for AWS resources.
+	IAM
+		- Manages users, roles, permissions, and access to AWS resources.
+	ELB	
+		- Distributes incoming traffic across multiple servers.
+	ALB
+		- Application Load Balancer; routes HTTP/HTTPS traffic to appropriate services.
+	Route 53
+		- AWS DNS service for managing domain names and routing.
+	CloudWatch
+		- Collects logs, metrics, and alarms for AWS resources.
+	Lambda
+		- Runs code without having to manage a server.
+	EBS
+		- Persistent block storage attached to EC2 instances.
+	Auto Scaling
+		- Automatically increases or decreases the number of servers based on demand.
+
+
+2. Containers and orchestration
+Technologies for packaging, running, and managing applications.
+
+Technology - Simple purpose
+	Docker
+		- Packages an application and its dependencies into a container.
+	Docker Image
+		- Blueprint or package used to create containers.
+	Docker Container
+		- Running instance of a Docker image.
+	Dockerfile
+		- Instructions for building a Docker image.
+	Docker Compose
+		- Defines and runs multiple related containers together.
+	Docker Registry
+		- Storage location for Docker images.
+	Kubernetes (K8s)
+		- Automatically manages, deploys, scales, and maintains containers.
+	Pod
+		- Smallest deployable unit in Kubernetes; contains one or more containers.
+	Deployment
+		- Defines how Kubernetes should deploy and maintain application Pods.
+	Service (K8s)
+		- Provides a stable network endpoint for accessing Pods.
+	Ingress
+		- Manages external HTTP/HTTPS access to Kubernetes services.
+	Helm
+		- Package manager for deploying and managing Kubernetes applications.
+	Minikube
+		- Runs a local Kubernetes cluster for learning and development.
+
+
+3. Web servers and networking
+
+Technology - Simple purpose
+	Nginx
+		- Web server and reverse proxy that receives requests and forwards them to applications.
+	Apache
+		- Web server commonly used to serve websites and applications.
+	Reverse Proxy
+		- Receives client requests and forwards them to backend servers.
+	Load Balancer
+		- Distributes traffic across multiple servers to avoid overloading one server.
+	DNS
+		- Converts domain names into IP addresses.
+	HTTP
+		- Protocol used for communication between clients and web servers.
+	HTTPS
+		- Encrypted HTTP communication using TLS.
+	SSL/TLS
+		- Security protocols used to encrypt network communication.
+	Firewall
+		- Controls which network traffic is allowed or blocked.
+	Port
+		- Identifies a particular network service or application endpoint.
+	TCP/IP
+		- Core networking protocols used for communication between devices.
+	SSH
+		- Secure way to remotely access and manage Linux servers.
+	VPN
+		- Creates an encrypted connection to another network.
+	CIDR
+		- Notation used to define IP address ranges, such as 192.168.1.0/24.
+
+
+4. CI/CD and automation
+Automates the process of testing, building, and deploying applications.
+
+Technology / Term - Simple purpose
+	CI (Continuous Integration)
+		- Automatically tests and integrates code changes.
+	CD (Continuous Delivery/Deployment)
+		- Automates preparing or deploying application updates.
+	CI/CD Pipeline
+		- A sequence of automated steps for building, testing, and deploying software.
+	Jenkins
+		- Automation server commonly used to create CI/CD pipelines.
+	GitHub Actions
+		- GitHub's built-in automation tool for running workflows and pipelines.
+	GitLab CI/CD
+		- GitLab's built-in tool for automating builds, tests, and deployments.
+	Ansible
+		- Automates server configuration and repetitive administration tasks.
+	Terraform
+		- Creates and manages cloud infrastructure using code.
+	Infrastructure as Code (IaC)
+		- Managing servers, networks, and infrastructure through configuration files instead of manual setup.
+	Bash Script
+		- Automates Linux commands and repetitive tasks.
+	PowerShell
+		- Command-line shell and scripting language commonly used in Windows administration.
+	YAML
+		- Human-readable format used to define configurations, pipelines, and deployments.
+	Git
+		- Tracks code changes and manages source code versions.
+	GitHub
+		- Platform for hosting Git repositories and collaborating on code.
+	Artifact
+		- A file produced by a build process, such as a compiled application or package.
+	Runner / Agent
+		- Machine or process that executes pipeline jobs.
+	Webhook
+		- Sends an automatic notification to another system when an event occurs.
+
+
+5. Monitoring, logging, and observability
+Helps DevOps teams monitor infrastructure, detect problems, and investigate failures.
+
+Technology / Term - Simple purpose
+	Prometheus
+		- Collects and stores metrics from applications and servers.
+	Grafana
+		- Displays metrics through dashboards and visualizations.
+	ELK Stack
+		- Collects, searches, and analyzes logs using Elasticsearch, Logstash, and Kibana.
+	Loki
+		- Collects and stores logs, commonly visualized through Grafana.
+	Fluentd
+		- Collects and forwards logs from different systems.
+	CloudWatch
+		- AWS service for monitoring metrics, logs, and alarms.
+	Metrics
+		- Numerical measurements such as CPU usage, memory usage, and request counts.
+	Logs
+		- Records of events and activities happening inside a system.
+	Tracing
+		- Tracks a request as it travels through different application services.
+	Alerting
+		- Notifies the team when a system experiences a problem or unusual condition.
+	Uptime
+		- How long a system remains operational and accessible.
+	Health Check
+		- Checks whether an application or service is functioning properly.
+	APM
+		- Application Performance Monitoring; tracks application performance and errors.
+	Observability
+		- Understanding a system's internal condition through metrics, logs, and traces.
+
+
+6. Linux and server administration
+Managing operating systems and the machines where applications run.
+
+Technology / Term - Simple purpose
+	Linux
+	 - Open-source operating system commonly used for servers.
+	Ubuntu
+		- A Linux distribution commonly used for development and servers.
+	SSH
+		- Remotely connects to another machine securely.
+	Systemd
+		- Manages Linux services and system processes.
+	systemctl
+		- Command used to start, stop, restart, and check services.
+	Cron
+		- Schedules commands or scripts to run automatically.
+	Package Manager
+		- Installs, updates, and removes software packages.
+	APT
+		- Package manager used by Ubuntu and Debian.
+	Environment Variables
+		- Stores configuration values used by applications and processes.
+	Process
+		- A running instance of a program.
+	Daemon
+		- A background process that provides a service.
+	File Permissions
+		- Controls who can read, write, or execute files.
+	Disk Space
+		- Available storage capacity on a machine.
+	CPU Usage
+		- Measures how much processing power a machine is using.
+	Memory / RAM Usage
+		- Measures how much working memory is being consumed.
+
+
+7. Databases and data storage
+
+Technology / Term - Simple purpose
+	PostgreSQL
+		- Relational database used to store structured application data.
+	MySQL
+		- Another popular relational database.
+	Redis
+		- In-memory data store commonly used for caching and queues.
+	Database Backup
+		- A copy of database data used for recovery.
+	Database Migration
+		- Changes the database structure as the application evolves.
+	Replication
+		- Copies data from one database server to another.
+	Database Index
+		- Improves the speed of database searches and queries.
+	Persistent Storage
+		- Storage that remains available even when a container or application restarts.
+	Volume
+		- Storage mechanism used by Docker to preserve data outside a container's lifecycle.
+
+
+8. Cloud platforms and infrastructure
+
+Technology / Term - Simple purpose
+	AWS
+		- Amazon's cloud computing platform.
+	Azure
+		- Microsoft's cloud computing platform.
+	Google Cloud (GCP)
+		- Google's cloud computing platform.
+	Cloud Computing
+		- Using computing resources over the internet instead of owning physical infrastructure.
+	On-Premise
+		- Infrastructure hosted and maintained within an organization's own facilities.
+	Hybrid Cloud
+		- Combination of on-premise infrastructure and cloud services.
+	Multi-Cloud
+		- Using cloud services from multiple providers.
+	Virtual Machine (VM)
+		- Software-based computer running its own operating system.
+	Hypervisor
+		- Software that creates and manages virtual machines.
+	High Availability (HA)
+		- Designing systems to remain operational even when some components fail.
+	Disaster Recovery (DR)
+		- Procedures for restoring systems after major failures.
+	Scalability
+		- Ability of a system to handle increasing workloads.
+	Horizontal Scaling
+		- Adding more servers or instances.
+	Vertical Scaling
+		- Increasing the CPU or RAM of an existing server.
+
+
+9. Deployment strategies and environments
+
+Technology / Term - Simple purpose
+	Blue-Green Deployment
+		- Maintains two environments; deploys to the inactive one before switching traffic.
+	Rolling Deployment
+		- Updates application instances gradually instead of replacing everything at once.
+	Canary Deployment
+		- Releases an update to a small group of users before rolling it out to everyone.
+	Rollback
+		- Returns an application to a previous working version.
+	Zero-Downtime Deployment
+		- Updates an application without interrupting service availability.
+	Development Environment (Dev)
+		- Environment used for development and testing.
+	Staging Environment
+		- Environment used to test changes before production.
+	Production Environment (Prod)
+		- The live environment used by actual users.
+	Release
+		- Making a particular version of software available.
+	Build
+		- Preparing source code into a deployable application or package.
+	Deployment
+		- Installing or releasing an application into an environment.
+	Configuration Management
+		- Maintaining consistent configurations across servers and environments.
+
+
+10. Networking and infrastructure architecture
+These are particularly relevant because you previously mentioned wanting to understand the flow:
+SG → Load Balancer → Application → PostgreSQL.
+
+Technology / Term - Simple purpose
+	VPC
+		- Private network inside a cloud provider.
+	Public Subnet
+		- Network segment that can have direct internet connectivity through appropriate routing.
+	Private Subnet
+		- Network segment without direct inbound internet access.
+	Internet Gateway (IGW)
+		- Allows communication between a VPC and the internet.
+	NAT Gateway
+		- Allows private resources to access the internet without accepting unsolicited inbound connections.
+	Security Group (SG)
+		- Controls allowed network traffic to and from AWS resources.
+	Network ACL (NACL)
+		- Controls network traffic at the subnet level.
+	Load Balancer (LB)
+		- Distributes incoming traffic among multiple application instances.
+	Target Group
+		- Group of backend servers or services receiving traffic from a load balancer.
+	Port 80
+		- Default HTTP port.
+	Port 443
+		- Default HTTPS port.
+	Port 22
+		- Default SSH port.
+	Port 5432
+		- Default PostgreSQL port.
+	Port 3306
+		- Default MySQL port.
+	Port 8080
+		- Common alternative port for web applications.
+	Ingress Traffic
+		- Network traffic coming into a system.
+	Egress Traffic
+		- Network traffic leaving a system.
+	Latency
+		- Time required for data to travel between systems.
+	Throughput
+		- Amount of data processed or transferred over a period of time.
+
+
+11. Other terms you might hear in DevOps meetings
+
+	Technology / Term - Simple purpose
+	Microservices
+		- Architecture where an application is divided into smaller independent services.
+	Monolithic Application
+		- Application built and deployed as one main unit.
+	API Gateway
+		- Entry point that manages requests going to backend APIs.
+	Message Queue
+		- Allows applications to communicate asynchronously through queued messages.
+	RabbitMQ
+		- Message broker used to send and receive queued messages.
+	Kafka
+		- Platform for handling high-volume event streams and messaging.
+	Service Discovery
+		- Allows services to locate and communicate with one another.
+	Secrets Management
+		- Securely stores passwords, API keys, and credentials.
+	Vault (HashiCorp)
+		- Tool for managing secrets and sensitive credentials.
+	SLA
+		- Agreed service availability or performance commitment.
+	SLO
+		- Target level of service reliability or performance.
+	Incident Management
+		- Process of responding to and resolving system problems.
+	Root Cause Analysis (RCA)
+		- Identifying the underlying reason a problem occurred.
+	Technical Debt
+		- Future maintenance cost caused by shortcuts or design compromises.
+	GitOps
+		- Managing infrastructure and deployments through version-controlled Git configurations.
+
+
+13. Three distinctions worth remembering
+These are common sources of confusion, even among developers transitioning to DevOps.
+
+Comparison - Difference
+	Docker vs. Kubernetes
+		- Docker runs containers; Kubernetes orchestrates and manages containers across infrastructure.
+	Ansible vs. Terraform
+		- Ansible configures machines; Terraform provisions infrastructure.
+	Prometheus vs. Grafana
+		- Prometheus collects metrics; Grafana visualizes them.
+	EC2 vs. ECR
+		- EC2 runs virtual servers; ECR stores container images.
+	S3 vs. EBS
+		- S3 stores objects/files; EBS provides block storage for servers.
+	Load Balancer vs. Nginx
+		- A load balancer distributes traffic; Nginx can act as a web server, reverse proxy, and load balancer.
+	Docker Image vs. Container
+		- Image is the package; container is the running instance.
+	CI vs. CD
+		- CI integrates and tests changes; CD automates preparing or releasing changes.
+
+
+
+Microsoft Azure
+Microsoft's cloud computing platform – provides virtual servers, networking, storage, databases, security, and cloud infrastructure.
+
+A. Compute (servers and applications)
+	Azure Service - AWS Equivalent - Simple purpose
+	Azure Virtual Machines (VMs)
+		- EC2
+		- Virtual servers for hosting applications.
+	Azure VM Scale Sets
+		- Auto Scaling Groups
+		- Automatically manages and scales groups of virtual machines.
+	Azure App Service
+		- Elastic Beanstalk (rough equivalent)
+		- Hosts web applications without managing the underlying servers directly.
+	Azure Functions
+		- Lambda
+		- Runs small pieces of code without managing servers.
+	Azure Container Apps
+		- ECS / Fargate (rough equivalent)
+		- Runs containerized applications without managing Kubernetes infrastructure.
+	Azure Kubernetes Service (AKS)
+		- EKS
+		- Managed Kubernetes service for orchestrating containers.
+	Azure Container Instances (ACI)
+		- ECS tasks / Fargate (rough equivalent)
+		- Runs containers without managing virtual machines.
+
+B. Storage and databases
+	Azure Service - AWS Equivalent - Simple purpose
+	Azure Blob Storage
+		- S3
+		- Stores files, images, backups, and other objects.
+	Azure Managed Disks
+		- EBS
+		- Provides storage disks for virtual machines.
+	Azure Files
+		- EFS
+		- Provides shared file storage accessible over a network.
+	Azure SQL Database
+		- RDS SQL Server
+		- Managed relational database service.
+	Azure Database for PostgreSQL
+		- RDS PostgreSQL
+		- Managed PostgreSQL database.
+	Azure Cosmos DB
+		- DynamoDB (rough equivalent)
+		- Globally distributed NoSQL database.
+	Azure Cache for Redis
+		- ElastiCache
+		- In-memory caching for faster application access.
+
+C. Networking
+	Azure Service - AWS Equivalent - Simple purpose
+	Azure Virtual Network (VNet)
+		- VPC
+		- Creates an isolated private network for cloud resources.
+	Subnet
+		- Subnet
+		- Divides a virtual network into smaller network sections.
+	Network Security Group (NSG)
+		- Security Group
+		- Controls allowed incoming and outgoing network traffic.
+	Azure Load Balancer
+		- Network Load Balancer
+		- Distributes network traffic across multiple servers.
+	Application Gateway
+		- Application Load Balancer
+		- Routes HTTP/HTTPS traffic to backend applications.
+	Azure Front Door
+		- CloudFront (some overlapping capabilities)
+		- Global entry point for web applications, including routing, acceleration, and security.
+	Azure DNS
+		- Route 53
+		- Manages DNS records and domain name resolution.
+	Azure NAT Gateway
+		- NAT Gateway
+		- Allows private resources to access external networks.
+	Azure VPN Gateway
+		- AWS VPN
+		- Connects private networks through encrypted VPN connections.
+	Azure ExpressRoute
+		- Direct Connect
+		- Provides dedicated private network connectivity to Azure.
+
+D. Security and identity
+	Azure Service - AWS Equivalent - Simple purpose
+	Microsoft Entra ID
+		- IAM Identity Center / IAM (partial equivalent)
+		- Manages identities, users, authentication, and access to resources.
+	Azure RBAC
+		- IAM Policies / Roles
+		- Controls what users and services are allowed to do.
+	Azure Key Vault
+		- Secrets Manager / KMS
+		- Securely stores passwords, API keys, certificates, and cryptographic keys.
+	Microsoft Defender for Cloud
+		- Security Hub / GuardDuty (overlapping capabilities)
+		- Helps identify security risks and protect cloud resources.
+	Azure Firewall
+		- AWS Network Firewall
+		- Controls and filters network traffic.
+
+E. Monitoring and DevOps
+Azure Service - AWS Equivalent - Simple purpose
+Azure Monitor
+	- CloudWatch
+	- Monitors infrastructure, applications, and system performance.
+Log Analytics
+	- CloudWatch Logs Insights (rough equivalent)
+	- Collects and analyzes logs.
+Application Insights
+	- CloudWatch Application Signals / X-Ray (overlapping capabilities)
+	- Monitors application performance, errors, and requests.
+Azure DevOps
+	- CodePipeline / GitHub (overlapping capabilities)
+	- Provides tools for source control, work tracking, builds, and deployments.
+Azure Pipelines
+	- CodePipeline / GitHub Actions
+	- Automates application builds, tests, and deployments.
+Azure Repos
+	- CodeCommit / GitHub
+	- Hosts Git repositories.
+Azure Artifacts
+	- CodeArtifact
+	- Stores and manages software packages.
+Azure Container Registry (ACR)
+	- ECR
+	- Stores Docker and other container images.
+ARM Templates
+	- CloudFormation
+	- Defines and deploys Azure infrastructure using code.
+Bicep
+	- CloudFormation / Terraform (similar purpose)
+	- Simplifies writing Azure infrastructure configurations.
+
+
+
+Google Cloud Platform (GCP)
+Google's cloud computing platform – provides virtual machines, networking, storage, databases, Kubernetes, data analytics, and other cloud services.
+Google Cloud tends to use descriptive names too. You'll notice that some services explicitly say what they do.
+
+A. Compute (servers and applications)
+	GCP Service - AWS Equivalent - Simple purpose
+	Compute Engine
+		- EC2
+		- Virtual machines for hosting applications and services.
+	Managed Instance Groups (MIG)
+		- Auto Scaling Groups
+		- Manages groups of virtual machines and automatically scales them.
+	App Engine
+		- Elastic Beanstalk (rough equivalent)
+		- Hosts applications without managing the underlying servers directly.
+	Cloud Run
+		- ECS / Fargate (rough equivalent)
+		- Runs containerized applications without managing servers.
+	Cloud Run functions
+		- Lambda
+		- Runs individual functions in response to events or requests.
+	Google Kubernetes Engine (GKE)
+		- EKS
+		- Managed Kubernetes service for deploying and managing containers.
+	Google Cloud Batch
+		- AWS Batch
+		- Runs large numbers of batch processing jobs.
+
+B. Storage and databases
+	GCP Service - AWS Equivalent - Simple purpose
+	Cloud Storage
+		- S3
+		- Stores files, images, backups, and other objects.
+	Persistent Disk
+		- EBS
+		- Provides persistent storage disks for virtual machines.
+	Filestore
+		- EFS
+		- Provides managed shared file storage.
+	Cloud SQL
+		- RDS
+		- Managed relational databases such as PostgreSQL and MySQL.
+	AlloyDB
+		- Aurora PostgreSQL
+		- Managed PostgreSQL-compatible database service optimized for performance.
+	Firestore
+		- DynamoDB (rough equivalent)
+		- NoSQL database for application data.
+	Bigtable
+		- DynamoDB (different data model)
+		- NoSQL database designed for large-scale workloads.
+	Memorystore
+		- ElastiCache
+		- Managed in-memory caching service.
+	BigQuery
+		- Redshift
+		- Data warehouse for analyzing large datasets using SQL.
+
+C. Networking
+	GCP Service - AWS Equivalent - Simple purpose
+	Virtual Private Cloud (VPC)
+		- VPC
+		- Provides a private network for cloud resources.
+	Subnet
+		- Subnet
+		- Divides a network into smaller IP address ranges.
+	Cloud Load Balancing
+		- ELB / ALB
+		- Distributes traffic across application servers and services.
+	Cloud DNS
+		- Route 53
+		- Manages DNS records and domain name resolution.
+	Cloud CDN
+		- CloudFront
+		- Delivers content through geographically distributed servers.
+	Cloud NAT
+		- NAT Gateway
+		- Allows private resources to access external networks.
+	Cloud VPN
+		- AWS VPN
+		- Establishes encrypted connections between networks.
+	Cloud Interconnect
+		- Direct Connect
+		- Provides dedicated network connectivity to Google Cloud.
+	Cloud Armor
+		- AWS WAF / Shield (overlapping capabilities)
+		- Protects applications against web attacks and unwanted traffic.
+
+D. Security and identity
+	GCP Service - AWS Equivalent - Simple purpose
+	Cloud IAM
+		- IAM
+		- Controls who can access cloud resources and what they can do.
+	Service Account
+		- IAM Role (rough equivalent)
+		- Identity used by applications and services to access resources.
+	Secret Manager
+		- Secrets Manager
+		- Securely stores passwords, API keys, and other secrets.
+	Cloud KMS
+		- KMS
+		- Manages cryptographic keys used for encryption.
+	Security Command Center
+		- Security Hub (rough equivalent)
+		- Identifies security risks and vulnerabilities in cloud resources.
+	Organization Policy
+		- Service Control Policies (SCP)
+		- Applies rules and restrictions across cloud resources.
+
+E. Monitoring and DevOps
+	GCP Service - AWS Equivalent - Simple purpose
+	Cloud Monitoring
+		- CloudWatch
+		- Monitors infrastructure and application performance.
+	Cloud Logging
+		- CloudWatch Logs
+		- Collects, stores, and analyzes application and infrastructure logs.
+	Cloud Trace	
+		- X-Ray	
+		- Tracks requests as they move through applications and services.
+	Cloud Profiler	
+		- CodeGuru Profiler (rough equivalent)
+		- Identifies performance bottlenecks in applications.
+	Cloud Build
+		- CodeBuild / GitHub Actions
+		- Builds, tests, and prepares applications for deployment.
+	Cloud Deploy
+		- CodeDeploy
+		- Automates application delivery to supported environments.
+	Artifact Registry
+		- ECR / CodeArtifact
+		- Stores container images and software packages.
+	Infrastructure Manager
+		- CloudFormation / Terraform
+		- Provisions and manages Google Cloud infrastructure using Terraform configurations.
+	Google Cloud CLI (gcloud)
+		- AWS CLI / Azure CLI
+		- Command-line tool for managing Google Cloud resources.
