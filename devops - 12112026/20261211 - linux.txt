@@ -1416,6 +1416,279 @@ The Command Line Bootcamp Beginner To Power User
 --------------------------------------------
 
 
+> routine n - 2 parts
+	/*
+		Notes:
+			- ssh client
+				- mostly pre installed
+				- you need this to connect to ssh server
+			- ssh server
+				- mostly not
+				- identified as sshd
+				- server needs to have this before you can connect to it
+					- this is the one listening to port 22 for your request
+	*/
+	# check if you have ssh client
+	which ssh
+
+	# check if you have ssh server
+	which sshd
+
+
+> routine n - connect to server
+	/*
+		Notes:
+			- 
+	*/
+	# normal
+	> ssh username@server_ip
+	> ssh root@172.105.7.26
+	# fingerprint prompt will show up if this is your first time connecting to a specific server for security. Enter yes. Known host will be saved
+	# then type password
+
+	# connect to server using specific key
+	> ssh -i ~/.ssh/privatekey username@ip
+	# You need -i ~/.ssh/privatekey whenever the key isn't in the default path or isn't already offered by the agent
+	# Non-default filenames. If you name a key work_vps or deploy_key instead of id_ed25519, ssh won't guess it on its own.
+		# SSH might try the wrong one—or hit server lockout limits (Too many authentication failures) after trying several keys in a row.
+
+	# connect to server using specific port
+	> ssh -p 2222 username@ip
+
+
+> routine n - check known host
+	/*
+		Notes:
+			- check known server that you have connected
+	*/
+	#
+	> cat ~/.ssh/known_hosts
+	# fingerprint is saved here
+	# keeps track to what servers you have connected
+
+	# test if you want to see the fingerprint prompt again
+	> rm ~/.ssh/known_hosts
+	> ssh username@server_ip
+
+
+> routine n - follow who's connecting to the server
+	/*
+		Notes:
+			- 
+	*/
+	# connect to the server first
+	> tail -f /var/log/auth.log
+
+
+> routine n - setup ssh config file in client
+	/*
+		Notes:
+			- this is to simplify your connections to server(s)
+			- in short, your making alias to your connection
+				- so you dont need to remember username and ip of server you are connecting to
+	*/
+	#
+	> cd ~/.ssh
+	> touch config
+	> nano config
+
+	# config context
+	Host myserver
+	  Hostname 172.105.7.26
+	  Port 22 # default
+	  User root
+
+	Host anothermyserver
+	  Hostname nnn.nnn.nnn.nnn
+	  Port 22 # default
+	  User bob
+
+	# connect using the alias
+	> ssh myserver
+
+	# provide key location
+	Host myserver
+	  Hostname 172.105.7.26
+	  Port 22 # default
+	  User root
+	  IdentityFile ~/.ssh/my_key
+
+> routine n - public/private keys
+	/*
+		Notes:
+			- allows greater security
+			- gives additional convenience
+	*/
+
+
+> routine n - ssh-keygen
+	/*
+		Notes:
+			- generate a new public/private key pair
+	*/
+	# generate
+	> ssh-keygen
+
+	# check location by default
+	> ls ~/.ssh
+	# by default, they will look like id_rsa and id_rsa.pub
+	# .pub is the public key that you share/add to a server
+
+	# generate using a specific type
+	> ssh-keygen -t ed25519
+	# add comment/tag
+	> ssh-keygen -t ed25519 -C "my_comment"
+
+
+> routine n - add public key in server
+	/*
+		Notes:
+			- 
+	*/
+	# manual way to add public key in server
+	> cat id_rsa.pub
+	# manually copy you public key
+	# connect to the server
+	> ssh username@ip
+	# check folder if exist, if not create
+	> cd ~/.ssh
+	# paste the public key you copied in authorized_keys
+	> nano authorized_keys
+	# save
+
+	# easy way to add public key in server
+	> ssh-copy-id -i ~/ssh/your_public_key_want_to_setup.pub serverusername@ip
+	> ssh-copy-id -i ~/ssh/id_rsa.pub root@172.105.7.26
+	# in this way, you dont need to manually copy and go to server and manually paste it there
+
+	# connect to server again
+	> ssh username@ip
+	# notice it will not ask you for password because its automatically using the keys now
+	# for better security, you turn off the password prompt in the server so you only uses public/private keys
+		# warning, only do this if public/private key are already setup
+
+
+> routine n - ssh-agent
+	/*
+		Notes:
+			- for caching in memory
+			- if you disconnect to the terminal, the ssh-agent you created is also gone
+				- meaning, what was cache in memory is also gone
+	*/
+	# start agent
+	> eval "$(ssh-agent)"
+	# it will printout the agent process id
+	# check the agent if its running
+	> ps aux | grep ssh-agent	
+	# if you disconnect to the terminal, the ssh-agent is also gone
+
+	# add key to ssh-agent
+	> ssh-add ~/.ssh/your_private_key
+	> ssh-add ~/.ssh/id_rsa
+	# it will ask you for your passphrase if your key has one
+	# login to the server
+	> ssh username@ip
+	# if your key has a passphrase, it will not ask anymore because ssh-agent will do that for you
+		# if you disconnect to the terminal, the ssh-agent is also gone
+		# meaning, what was cache in memory is also gone
+
+
+> routine n - sshd - ssh server
+	/*
+		Notes:
+			- ssh daemon
+			- a service that runs in the background that accepts connections 
+	*/
+	# connect to server first
+	> ssh username@ip
+	# check if your server have ssh server (which it should already has because you will not be able to connect)
+	> which sshd
+
+	# check sshd status
+	> systemctl status sshd
+
+	# restart sshd
+	> systemctl restart sshd
+
+	# stop sshd
+	# warning, if sshd is stop and you logout, the ssh server is not listening anymore so you will not be able to connect back
+	> systemctl stop sshd
+
+	# start sshd
+	> systemctl start sshd
+
+	# enable sshd
+	# so that sshd will always start after restart
+	> systemctl enable sshd
+
+	# check known clients connected to your server
+	> cd /etc/ssh
+	> ls -lart
+	# see files with 'host' like 'ssh_host_rsa_key'
+
+	# change ssh server port listening to, see
+	> cat /etc/ssh/sshd_config | grep Port
+
+	# disable ssh server login by root, see
+	> cat /etc/ssh/sshd_config | grep PermitRootLogin
+	# be sure you have setup normal users already
+
+	# disable ssh server login, see
+	> cat /etc/ssh/sshd_config | grep PasswordAuthentication
+	# be sure you have public/private key login already
+
+
+> routine n - toubleshoot
+	/*
+		Notes:
+			- 
+				- check that your private keys are readable and writeable only by you
+				- and you public keys can be readable by everyone
+				- the ssh directory should only be readable, writable, and executable by you			
+	*/
+	# permission check if ssh connection fails
+		#
+		> ls -la ~/.ssh | grep .ssh
+		# .ssh should be 700 permission drwx------
+			# if permission is allowed to group and other, ssh isn't going to allow the connection because its not goign to trust a folder that is open and writeable by "everybody"
+
+		#
+		> cd ~/.ssh
+		> ls -l
+		# public key should be -rw-r--r--
+		# private key should be -rw-------
+		# ssh will not work if this is incorrect so sometimes you need to check this
+
+	# check if user connecting to server using incorrect password
+		> ssh username@ip
+		> tail -f /var/log/auth.log
+
+
+
+
+> routine n - nnn
+	/*
+		Notes:
+			- 
+	*/
+
+
+
+> routine n - nnn
+	/*
+		Notes:
+			- 
+	*/
+
+
+
+> routine n - nnn
+	/*
+		Notes:
+			- 
+	*/
+
+
 > routine n - what SSH is
 	/*
 		Notes:
@@ -1973,6 +2246,19 @@ The Command Line Bootcamp Beginner To Power User
 
 	# changing listening ports with ssh.socket needs socket-specific steps
 	# reference: https://ubuntu.com/server/docs/how-to/security/openssh-server/
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
