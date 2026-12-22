@@ -1,0 +1,805 @@
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - Simple Git Flow
+	/*
+		Notes:
+	*/
+
+-----------------------------------------------------------------------------------------------
+|           |               |                          |                  |                   |
+|   Stash   |   Workspace   |   Index/Staging   Area   |   Local   Repo   |   Upstream Repo   |
+|           |               |                          |                  |                   |
+-----------------------------------------------------------------------------------------------
+             git init
+               or
+             git clone ___
+             git status
+                    git add --all ->
+                                       git commit -m "comment" ->
+                                                           git push origin master ->
+             git branch b1
+             git checkout b1
+             git status
+                    git add --all ->
+                                       git commit -m "comment" ->
+                                                           git push origin b1 ->
+        <- git stash
+  git stash appy ->
+
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - check version/installed
+	/*
+		Notes:
+	*/
+	> git --version
+	> git -v
+
+
+> routine n - setup user
+	/*
+		Notes:
+	*/
+	> git config --global user.name "Your Name"
+	> git config --global user.email "email@example.com"
+
+	# see all active Git configuration settings
+	> git config --list
+
+	# by scope
+	# current repo only
+	> git config --local --list
+	# all repos
+	> git config --global --list
+	# entire machine all users
+	> git config --system --list
+
+	# check specific value
+	> git config user.name
+	> git config user.email
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - init
+	/*
+		Notes:
+	*/
+	# initialize your directory
+	> git init
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - remote
+	/*
+		Notes:
+	*/
+	# list all remove connections
+	> git remote
+
+	# view detailed remote information
+	> git remote -v
+
+
+> routine n - remote add
+	/*
+		Notes:
+	*/
+	#
+	> git remote add name repo-url
+	> git remote add origin https://github.com/username/repository.git
+
+
+> routine n - remote remove
+	/*
+		Notes:
+	*/
+	# 
+	> git remote remove name
+	or
+	> git remote rm name
+
+
+> routine n - remote rename
+	/*
+		Notes:
+	*/
+	#
+	> git remote rename old-name new-name
+
+
+> routine n - update remote url
+	/*
+		Notes:
+	*/
+	#
+	> git remote set-url name new-url
+	> git remote set-url origin https://github.com/new-username/user-repo.git
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - clone
+	/*
+		Notes:
+	*/
+	> git clone https://github.com/username/project.git
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - status
+	/*
+		Notes:
+	*/
+	# project gets modified
+	# check what gets modified
+	> git status
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - add
+	/*
+		Notes:
+			- from working directory to staging area
+	*/
+	# move changes to staging area
+	> git add --all
+	or
+	> git add -A
+
+	# remove everything from staging area back to working directory
+	# only works for updates/changes, not deleted
+	> git reset
+	# reset including the delete
+	> git reset --hard
+
+
+	# move changes of current directory (including subdirectory) to staging area
+	> git add .
+
+	# only stage new or modified files (not deleted ones)
+	> git add *
+
+	# stage specific file
+	> git add filename.txt
+
+	# delete and auto stage
+	# not used that much
+	> git rm filename.txt
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - commit
+	/*
+		Notes:
+			- from staging to local repo
+	*/
+	# 
+	> git commit -m "your comment for this commit"
+
+	# from local repo back to working directory
+	> git reset HEAD~
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - log
+	/*
+		Notes:
+	*/
+	#
+	> git log
+
+	# short summary of each commit
+	> git log --oneline
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+	# list branch available
+	> git branch
+
+	# create new branch
+	> git branch branchname
+
+	# goto/checkout a branch
+	> git checkout branchname
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - merge
+	/*
+		Notes:
+	*/
+	# update feature branch with latest in the main
+	> git checkout featurebranch
+	> git merge main -m "your comment"
+
+	# update main branch with a specific branch
+	> git checkout main
+	> git merge featurebranch -m "your comment"
+
+
+--------------------------------------------
+--- go to previous commit
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+	# 
+	> git log --oneline
+	> git checkout commitID
+
+	# go back to your latest state
+	> git checkout main
+
+
+--------------------------------------------
+--- compare commits
+--------------------------------------------
+
+
+> routine n - same branch - compare different commits
+	/*
+		Notes:
+	*/
+	# 
+	> git log --oneline
+	> git diff commitID1 commitID2 
+
+
+> routine n - diff branch
+	/*
+		Notes:
+	*/
+	> dif diff branch1..branch2
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - nnn
+	/*
+		Notes:
+			- push
+				- sending local changes to the remote
+			- fetch
+				- bring remote changes into your local repo, but not merging them yet
+			- pull
+				- fetching plus merging so your working directory immediately reflects the remote changes
+	*/
+	pull = fetch + merge
+
+
+> routine n - push
+	/*
+		Notes:
+	*/
+	#
+	> git push origin branchname
+	# origin refers to the remote repository
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+	# featch new changes from the remote repository but will not appear in local file yet
+	> git fetch
+	# remote changes will finally reflect in your local working directory as well
+	> git merge
+	# do fetch and merge and the same time
+	> git pull
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - restore
+	/*
+		Notes:
+	*/
+	# restore specific file changes
+	> git restore filename.txt
+
+	# restore changes in a directory
+	> git restore directory
+
+	# restore entire repo
+	> git restore .
+
+	# restore whats in stage
+	# remove changes in staging area but keeps the working directory unchanged
+	> git restore --staged filename
+	or
+	> git restore --staged .
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - revert
+	/*
+		Notes:
+			- used to undo the changes made in a previous commit
+				- BUT it creates a new commit that reverse those changes rather than deleting the old commit
+					- keep project history complete and traceable
+			- reset vs revert
+				- reset
+					- takes you back to a specific commit and discard all commits after that point without creating any new commit
+				- revert
+					- removes the changes from a specfici commit by creating a new one the reverses it
+	*/
+	# 
+	> git log --oneline
+	> git revert commitID
+	# :wq in the editor
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - stash
+	/*
+		Notes:
+	*/
+	# list all the stash you have
+	> git stash list
+
+	# 
+	> git stash
+
+	# stash with a specific name
+	> git stash push -m "my-description"
+
+	# all you stash reappear back to your working directory
+	# pop command restores most recently stashed work and also removes it from the stash list
+	> git stash pop
+	# specific
+	> git stash pop stash@{n}
+
+	# apply stash but dont remove so you can reuse later
+	> git stash apply
+	# specific
+	> git stash apply stash@{n}
+
+	# empty stash
+	> git stash drop
+	or
+	> git stash clear
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - rebase
+	/*
+		Notes:
+			- not recommended to do in a branch that multiple developers are working together
+			- better to use on your local or personal branch
+	*/
+	#
+	> git rebase main
+
+	# situation
+	> git branch feature
+	> git checkout feature
+	# update code
+	> git add .
+	> git commit -m "comment"
+	> git checkout main
+	# update code
+	> git add .
+	> git commit -m "comment"
+	> clear
+	> git checkout feature
+	> git rebase main
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - cherry picking
+	/*
+		Notes:
+			- https://www.youtube.com/watch?v=aUeNbpSkY8k
+			- means choosing a commit from one branch and applying it to another
+			- cherry pick applies the changes introduced by one or more existing commits onto another branch
+	*/
+	# 
+	> git checkout main
+	> git log
+	# check logs from different branch
+	> git log branchname
+	> git log branchname --oneline
+	#
+	> git cherry-pick commitID # created a new commit in your current branch
+	> git log --oneline
+
+	# multiple cherry pick
+	> git cherry-pick commitID1 commitID2 # git applies the changes introduced by those commits one at a time in the order that they were specified in the command
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+
+> routine n - squash
+	/*
+		Notes:
+			- https://www.youtube.com/watch?v=V5KrD7CmO4o
+	*/
+	#
+	> git checkout bugfix
+	> git rebase -i HEAD~3 # tells git i want to act and operate upon the last 3 commits back from head
+	# git will open your default text editor
+	# change pick work to squash. Leave one pick work still as pick
+	#   update the file
+	# editor will then open the comment
+	#   update your comment
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+--------------------------------------------
+--- 
+--------------------------------------------
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
+> routine n - nnn
+	/*
+		Notes:
+	*/
+
+
